@@ -87,3 +87,6 @@ footer p{margin-top:1.4em}
 .g-bar i{position:absolute;inset-block:0;left:0;right:0;border-radius:99px;background:var(--amber);transition:left 1.3s cubic-bezier(.2,.8,.2,1) .25s,right 1.3s cubic-bezier(.2,.8,.2,1) .25s}
 .g-why{margin-top:1.1em;font-size:clamp(1.15rem,1.7vw,1.6rem);max-width:44ch}.g-ans{min-height:52px;margin-top:26px}.g-ans p{font-weight:650}.g-small{margin-top:26px;font-size:.92rem;opacity:.88}
 @media (max-width:760px){.sure{right:10px;bottom:10px;font-size:.76rem;padding:6px 12px}}
+.plain{text-decoration:none}.plain:hover{text-decoration:underline;text-decoration-thickness:.06em}
+.sure.end{pointer-events:auto;text-decoration:none}.sure.end:hover i{background:var(--tomato)}.sure.end:hover{color:var(--ink)}
+.mail-row{margin-top:30px}.mail-row a.btn{display:inline-flex;align-items:center;text-decoration:none}.mail-note{min-height:1.6em;margin-top:.9em!important;font-weight:600;color:var(--amber)}

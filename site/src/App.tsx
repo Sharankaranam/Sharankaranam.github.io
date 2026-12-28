@@ -6,7 +6,7 @@ import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 import FuzzyHero from './components/FuzzyHero'
 import Guess, { Sure } from './components/Guess'
-import Magnet from './components/Magnet'
+import Mail from './components/Mail'
 import { BanditDemo, CiteDemo, GestureDemo, LoadDemo, YogaDemo } from './components/Demos'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
@@ -115,8 +115,7 @@ export default function App() {
         <Guess />
       </main>
       <footer id="contact">
-        <h2>Write to me</h2>
-        <Magnet padding={60} magnetStrength={5}><a className="mail" href="mailto:karanamsaisharan@gmail.com">karanamsaisharan@gmail.com</a></Magnet>
+        <Mail />
         <p>If I’m slow to reply I’m probably in a ranked match.</p>
         <p className="links"><a href="https://github.com/Sharankaranam">GitHub</a><a href="https://www.linkedin.com/in/sharankaranam">LinkedIn</a><a href="https://orcid.org/0009-0007-2073-9768">ORCID</a><a href="https://x.com/Sharan_karanam">X</a></p>
       </footer>

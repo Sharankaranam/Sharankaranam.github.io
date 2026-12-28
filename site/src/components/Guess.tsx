@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { GMAIL } from './Mail'
 
 /** Fixed counter: how far down the page you are, in the site's own terms. */
 export function Sure() {
@@ -9,7 +10,9 @@ export function Sure() {
     f(); addEventListener('scroll', f, { passive: true })
     return () => { removeEventListener('scroll', f); cancelAnimationFrame(q) }
   }, [])
-  return <div className={`sure ${n > 2 ? 'in' : ''}`} aria-hidden="true"><i style={{ scale: `${n / 100} 1` }} /><span>{n < 99 ? `${n}% sure about me` : 'Sure? Write to me.'}</span></div>
+  const end = n >= 99, cls = `sure ${n > 2 ? 'in' : ''} ${end ? 'end' : ''}`
+  const body = <><i style={{ scale: `${n / 100} 1` }} /><span>{end ? 'Sure? Write to me.' : `${n}% sure about me`}</span></>
+  return end ? <a className={cls} href={GMAIL} target="_blank" rel="noreferrer">{body}</a> : <div className={cls} aria-hidden="true">{body}</div>
 }
 
 type Seen = { work: number; about: number; tries: number }
