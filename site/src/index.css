@@ -75,3 +75,6 @@ footer p{margin-top:1.4em}
 /* Hold the title and chart back until their entrance starts; show them anyway after 2.5s. */
 .js .hero h1,.js .set{animation:show 0s 2.5s both}
 @keyframes show{from{visibility:hidden}to{visibility:visible}}
+/* Phones held sideways: keep the name on one line so the chart fits on the first screen. */
+@media (max-height:520px) and (orientation:landscape){.top{padding-block:8px}.hero{min-height:calc(100svh - 54px)}.hero h1{font-size:min(12.4vw,25vh);padding-top:0}.lede{padding-top:6px;font-size:1.05rem;max-width:none}.fz{padding-top:8px}.fz-read{grid-template-columns:auto 1fr auto;min-height:0;padding-bottom:6px}.fz-nums{display:none}.fz-plot{height:42vh;min-height:130px}.fz-mark span{bottom:8px;padding:8px 11px}}
+@media (max-width:760px) and (orientation:portrait){.fz-plot{height:36svh}}
