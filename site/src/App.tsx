@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 import FuzzyHero from './components/FuzzyHero'
+import Guess, { Sure } from './components/Guess'
 import Magnet from './components/Magnet'
 import { BanditDemo, CiteDemo, GestureDemo, LoadDemo, YogaDemo } from './components/Demos'
 
@@ -77,6 +78,7 @@ export default function App() {
   }, { scope: root })
   return (
     <div ref={root}>
+      <Sure />
       <a className="skip" href="#work">Skip to projects</a>
       <header className="top"><a href="#top">Sai Sharan</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
       <main id="top">
@@ -110,6 +112,7 @@ export default function App() {
             <p>I mostly work in Python, with PyTorch and TensorFlow. I speak English, Hindi and Telugu.</p>
           </div>
         </section>
+        <Guess />
       </main>
       <footer id="contact">
         <h2>Write to me</h2>

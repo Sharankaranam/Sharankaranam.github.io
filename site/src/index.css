@@ -78,3 +78,12 @@ footer p{margin-top:1.4em}
 /* Phones held sideways: keep the name on one line so the chart fits on the first screen. */
 @media (max-height:520px) and (orientation:landscape){.top{padding-block:8px}.hero{min-height:calc(100svh - 54px)}.hero h1{font-size:min(12.4vw,25vh);padding-top:0}.lede{padding-top:6px;font-size:1.05rem;max-width:none}.fz{padding-top:8px}.fz-read{grid-template-columns:auto 1fr auto;min-height:0;padding-bottom:6px}.fz-nums{display:none}.fz-plot{height:42vh;min-height:130px}.fz-mark span{bottom:8px;padding:8px 11px}}
 @media (max-width:760px) and (orientation:portrait){.fz-plot{height:36svh}}
+
+.sure{position:fixed;right:16px;bottom:16px;z-index:20;overflow:hidden;border-radius:99px;background:var(--ink);color:#fff;font-weight:650;font-size:.86rem;padding:9px 16px;box-shadow:0 0 0 2px #ffffff59;pointer-events:none;translate:0 80px;transition:translate .5s cubic-bezier(.2,.9,.2,1);font-variant-numeric:tabular-nums}
+.sure.in{translate:0 0}.sure i{position:absolute;inset:0;background:var(--violet);transform-origin:0 50%}.sure span{position:relative}
+.guess{position:relative;background:var(--violet);color:#fff;padding:clamp(72px,10vw,150px) var(--pad)}
+.g-top{font-size:clamp(1.15rem,1.7vw,1.6rem)}.guess h2{font-size:clamp(2.7rem,8.2vw,9rem);font-stretch:80%;margin:.22em 0 .42em;max-width:14ch}
+.g-bar{position:relative;height:clamp(26px,3vw,44px);border-radius:99px;background:#ffffff2e}
+.g-bar i{position:absolute;inset-block:0;left:0;right:0;border-radius:99px;background:var(--amber);transition:left 1.3s cubic-bezier(.2,.8,.2,1) .25s,right 1.3s cubic-bezier(.2,.8,.2,1) .25s}
+.g-why{margin-top:1.1em;font-size:clamp(1.15rem,1.7vw,1.6rem);max-width:44ch}.g-ans{min-height:52px;margin-top:26px}.g-ans p{font-weight:650}.g-small{margin-top:26px;font-size:.92rem;opacity:.88}
+@media (max-width:760px){.sure{right:10px;bottom:10px;font-size:.76rem;padding:6px 12px}}
