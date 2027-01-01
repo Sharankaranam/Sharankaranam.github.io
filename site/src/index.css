@@ -166,12 +166,12 @@ html{scroll-behavior:smooth}
 .piece{transition:translate .55s cubic-bezier(.3,1.35,.5,1),rotate .4s cubic-bezier(.3,1.5,.5,1),scale .4s cubic-bezier(.3,1.5,.5,1),background-color .2s}.piece.held{transition:none}
 }
 /* tariff rows: the span draws the named block, the range input above it only takes the dragging */
-.tar-row{height:56px}.tar-row input{z-index:1}
+.tar-rows{padding-top:0}.tar-row{height:48px;margin-top:42px}.tar-row input{z-index:1}
 .tar-row input::-webkit-slider-runnable-track{height:100%}
-.tar-row input::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--len)*var(--u));height:56px;cursor:grab}
-.tar-row input::-moz-range-thumb{width:calc(var(--len)*var(--u));height:56px;background:none;border:0;cursor:grab}
-.tar-row span{position:absolute;inset-block:0;left:calc(var(--at)*var(--u));width:calc(var(--len)*var(--u));display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:700;font-size:1.1rem;white-space:nowrap}
+.tar-row input::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--len)*var(--u));height:48px;cursor:grab}
+.tar-row input::-moz-range-thumb{width:calc(var(--len)*var(--u));height:48px;background:none;border:0;cursor:grab}
+.tar-row span{position:absolute;inset-block:0;left:calc(var(--at)*var(--u));width:calc(var(--len)*var(--u));background:var(--ink)}
+.tar-row p{position:absolute;top:-31px;left:0;color:var(--ink);font-size:1.1rem;line-height:28px;white-space:nowrap;font-variant-numeric:tabular-nums}.tar-row b{font-weight:750;margin-right:.5em}
 .blown span{background:#9c1d0b}
 .made{opacity:1!important;font-size:1rem!important}.row small{opacity:1!important;font-size:1rem!important}
-@media (max-width:899px){.tar-row{margin-top:34px;height:48px}.tar-rows{padding-top:0}.tar-row span{font-size:0}.tar-row::before{content:attr(data-name);position:absolute;top:-27px;left:0;font-weight:700}}
 @media (max-width:760px){.sure{left:0;right:0;bottom:0;border-radius:0;box-shadow:none;text-align:center;padding:5px 12px;font-size:.8rem}footer{padding-bottom:72px}}

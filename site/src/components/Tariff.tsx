@@ -34,9 +34,10 @@ export default function Tariff() {
       </svg>
       <div className={`tar-rows ${blown ? 'blown' : ''}`}>
         {DEV.map((d, i) => (
-          <div key={d.name} className="tar-row" data-name={d.name} style={{ '--len': d.len, '--at': at[i] } as CSSProperties}>
+          <div key={d.name} className="tar-row" style={{ '--len': d.len, '--at': at[i] } as CSSProperties}>
             <input type="range" min={0} max={96 - d.len} step={2} value={at[i]} aria-label={d.name} aria-valuetext={`${clock(at[i])} to ${clock(at[i] + d.len)}`} onChange={(e) => setAt(at.map((x, k) => (k === i ? +e.target.value : x)))} />
-            <span aria-hidden="true">{d.name}</span>
+            <p aria-hidden="true"><b>{d.name}</b> {clock(at[i])} to {clock(at[i] + d.len)}</p>
+            <span aria-hidden="true" />
           </div>))}
       </div>
       <p className="tar-hours" aria-hidden="true">{[0, 6, 12, 18, 24].map((h) => <span key={h} style={{ left: `${(h / 24) * 100}%` }}>{h}:00</span>)}</p>
