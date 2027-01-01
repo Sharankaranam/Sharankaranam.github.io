@@ -1,14 +1,14 @@
-@import "tailwindcss";
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+ol,ul{list-style:none}a{text-decoration:none}button,input,select{font:inherit;color:inherit;background:none;border-radius:0;letter-spacing:inherit}
+svg{display:block}sup{font-size:75%;line-height:0;position:relative;top:-.5em}h1,h2,h3{font-size:inherit;font-weight:inherit}b{font-weight:bolder}small{font-size:80%}
 :root{--ground:#e9e7f0;--ink:#18132b;--paper:#fbfafd;--amber:#ffb800;--tomato:#ff5038;--violet:#4f2bd6;--soft:#4d4763;
 --disp:"Bricolage Grotesque Variable",sans-serif;--body:"Hanken Grotesk Variable",sans-serif;--pad:clamp(20px,4.5vw,72px)}
-@layer base{
 html{background:var(--ground);color:var(--ink);font:400 clamp(17px,1.15vw,20px)/1.55 var(--body);-webkit-text-size-adjust:100%}
 body{overflow-x:clip}
 h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.012em;line-height:.92;text-wrap:balance}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 button{cursor:pointer}
-}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--ink);color:#fff;padding:10px 16px}
 .top{display:flex;justify-content:space-between;gap:20px;padding:22px var(--pad);font-weight:600}
@@ -51,9 +51,6 @@ footer p{margin-top:1.4em}
 
 @media (max-width:760px){.hello{grid-template-columns:1fr!important}.hero h1{font-size:clamp(3.6rem,21vw,8rem)}.fz-read{grid-template-columns:1fr;min-height:9.6em;align-content:start}.fz-nums{flex-wrap:wrap;gap:2px 16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-/* Hold the title and chart back until their entrance starts; show them anyway after 2.5s. */
-.js .hero h1{animation:show 0s 2.5s both}
-@keyframes show{from{visibility:hidden}to{visibility:visible}}
 /* Phones held sideways: keep the name on one line so the chart fits on the first screen. */
 @media (max-height:520px) and (orientation:landscape){.top{padding-block:8px}.hero h1{font-size:min(12.4vw,25vh);padding-top:0}.lede{padding-top:6px;font-size:1.05rem;max-width:none}.fz{padding-top:8px}.fz-read{grid-template-columns:auto 1fr auto;min-height:0;padding-bottom:6px}.fz-nums{display:none}.fz-plot{height:42vh;min-height:130px}.fz-mark span{bottom:8px;padding:8px 11px}}
 @media (max-width:760px) and (orientation:portrait){.fz-plot{height:36svh}}
@@ -88,7 +85,7 @@ footer p{margin-top:1.4em}
 .a sup{font:700 .36em/1 var(--body);letter-spacing:0;vertical-align:1.3em;margin-left:.3em;color:var(--violet)}
 .cl{background:linear-gradient(var(--hl,#0000),var(--hl,#0000)) 0 100%/var(--w,0%) 100% no-repeat;transition:background-size .8s cubic-bezier(.5,0,.1,1),color .4s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .cl.now{--hl:#18132b1c;--w:100%}.cl.keep{--hl:#ffb80075;--w:100%}
-.cl.cut{color:#18132b70;text-decoration:line-through;text-decoration-color:var(--tomato);text-decoration-thickness:.1em}
+.cl.cut{color:#18132bb3;text-decoration:line-through;text-decoration-color:var(--tomato);text-decoration-thickness:.1em}
 .ans small{color:var(--soft);font-size:.96rem}
 .srcs{border-left:2px solid #18132b24;display:grid;align-content:stretch}
 .srcs li{padding:clamp(18px,2vw,32px);border-top:2px solid #18132b24;display:flex;flex-direction:column;justify-content:center;gap:8px;counter-increment:src;transition:background-color .5s}
@@ -151,13 +148,30 @@ footer p{margin-top:1.4em}
 .tar-day{width:100%;height:clamp(150px,26vw,330px)!important;margin-top:clamp(28px,3.4vw,56px)}.tar-day rect{fill:#18132b38;transition:fill .15s}.tar-day .on{fill:var(--ink)}.tar-day .bad{fill:#b8260f}
 .tar-rows{border-top:4px solid var(--ink);padding-top:10px}.tar-row{position:relative;height:52px;margin-top:6px;background:#18132b14}
 .tar-row input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;cursor:pointer;touch-action:pan-y}
-.tar-row input::-webkit-slider-runnable-track{height:52px;background:none}.tar-row input::-moz-range-track{height:52px;background:none}
-.tar-row input::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--len)*var(--u));height:52px;background:var(--ink);border:0;border-radius:0;cursor:grab}
-.tar-row input::-moz-range-thumb{width:calc(var(--len)*var(--u));height:52px;background:var(--ink);border:0;border-radius:0;cursor:grab}
-.blown input::-webkit-slider-thumb{background:#b8260f}.blown input::-moz-range-thumb{background:#b8260f}.tar-row input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.tar-row span{position:absolute;top:0;bottom:0;left:calc(var(--at)*var(--u));width:calc(var(--len)*var(--u));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;pointer-events:none;white-space:nowrap}
+
+
+
+.tar-row input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
 .tar-hours{position:relative;height:1.8em;margin-top:8px;font-weight:600;font-variant-numeric:tabular-nums}.tar-hours span{position:absolute;translate:-50% 0}.tar-hours span:first-child{translate:0 0}.tar-hours span:last-child{translate:-100% 0}
-@media (max-width:899px){.tar-top{grid-template-columns:1fr;min-height:12.5rem;align-content:start}.tar-top strong{font-size:21cqw}.tar-row span{font-size:.8rem;text-shadow:none}.tar-row:nth-child(3) span,.tar-row:nth-child(1) span{font-size:.78rem}}
+@media (max-width:899px){.tar-top{grid-template-columns:1fr;min-height:12.5rem;align-content:start}.tar-top strong{font-size:21cqw}}
 
 .seek a,.pubs a{text-decoration:underline;text-decoration-thickness:.08em}.seek a:hover,.pubs a:hover{text-decoration-thickness:.16em}
-@media (max-width:899px){.tar-row{margin-top:30px;height:44px}.tar-rows{padding-top:0}.tar-row span{inset:-24px auto auto 0!important;width:auto;height:24px;color:var(--ink);font-size:.9rem!important}.tar-row input::-webkit-slider-runnable-track,.tar-row input::-webkit-slider-thumb{height:44px}.tar-row input::-moz-range-thumb{height:44px}}
+
+/* motion, in plain CSS */
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.hero h1{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{clip-path:inset(0 0 100% 0);translate:0 38%}to{clip-path:inset(-20% -5% -20% -5%)}}
+.fz-mark{transition:left .25s cubic-bezier(.2,.9,.2,1)}.p-load .bar i,.p-load .bar b{transition:left .5s cubic-bezier(.2,.9,.2,1),width .5s cubic-bezier(.2,.9,.2,1)}
+.piece{transition:translate .55s cubic-bezier(.3,1.35,.5,1),rotate .4s cubic-bezier(.3,1.5,.5,1),scale .4s cubic-bezier(.3,1.5,.5,1),background-color .2s}.piece.held{transition:none}
+}
+/* tariff rows: the span draws the named block, the range input above it only takes the dragging */
+.tar-row{height:56px}.tar-row input{z-index:1}
+.tar-row input::-webkit-slider-runnable-track{height:100%}
+.tar-row input::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--len)*var(--u));height:56px;cursor:grab}
+.tar-row input::-moz-range-thumb{width:calc(var(--len)*var(--u));height:56px;background:none;border:0;cursor:grab}
+.tar-row span{position:absolute;inset-block:0;left:calc(var(--at)*var(--u));width:calc(var(--len)*var(--u));display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:700;font-size:1.1rem;white-space:nowrap}
+.blown span{background:#9c1d0b}
+.made{opacity:1!important;font-size:1rem!important}.row small{opacity:1!important;font-size:1rem!important}
+@media (max-width:899px){.tar-row{margin-top:34px;height:48px}.tar-rows{padding-top:0}.tar-row span{font-size:0}.tar-row::before{content:attr(data-name);position:absolute;top:-27px;left:0;font-weight:700}}
+@media (max-width:760px){.sure{left:0;right:0;bottom:0;border-radius:0;box-shadow:none;text-align:center;padding:5px 12px;font-size:.8rem}footer{padding-bottom:72px}}

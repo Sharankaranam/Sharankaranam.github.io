@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import Magnet from './Magnet'
 
 const TO = 'karanamsaisharan@gmail.com'
 const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${TO}`
@@ -16,7 +15,7 @@ export default function Mail() {
   return (
     <>
       <h2><a className="plain" href={GMAIL} target="_blank" rel="noreferrer">Write to me<span className="sr"> in Gmail, opens in a new tab</span></a></h2>
-      <Magnet padding={60} magnetStrength={5}><a className="mail" href={`mailto:${TO}`} onClick={() => copy(true)}>{TO}</a></Magnet>
+      <a className="mail" href={`mailto:${TO}`} onClick={() => copy(true)}>{TO}</a>
       <div className="row mail-row">
         <a className="btn" href={GMAIL} target="_blank" rel="noreferrer">Write in Gmail</a>
         <button className="btn" onClick={() => copy(false)}>Copy address</button>

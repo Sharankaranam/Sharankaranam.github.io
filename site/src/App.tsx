@@ -1,16 +1,10 @@
-import { Fragment, useRef, type ReactNode } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
-import { useGSAP } from '@gsap/react'
-import Lenis from 'lenis'
+import { Fragment, type ReactNode } from 'react'
 import FuzzyHero from './components/FuzzyHero'
 import Guess, { Sure } from './components/Guess'
 import Tariff from './components/Tariff'
 import Mail from './components/Mail'
 import { BanditDemo, CiteDemo, CiteResults, GestureStage, LoadDemo, YogaDemo } from './components/Demos'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
 
 const GH = 'https://github.com/'
 type P = { id: string; name: string; tone: string; body: ReactNode; made: string; links: [string, string][]; demo: ReactNode }
@@ -64,28 +58,8 @@ const T0 = 2021, T1 = 2028.25, NOW = 2027
 const pos = (y: number) => `${((y - T0) / (T1 - T0)) * 100}%`
 
 export default function App() {
-  const root = useRef<HTMLDivElement>(null)
-  const lenis = useRef<Lenis | null>(null)
-  useGSAP((_, safe) => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const l = (lenis.current = new Lenis({ anchors: true }))
-      l.on('scroll', ScrollTrigger.update)
-      const tick = (t: number) => l.raf(t * 1000)
-      gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0)
-      let alive = true
-      document.fonts.ready.then(safe!(() => {
-        if (!alive) return
-        document.documentElement.classList.remove('js')
-        gsap.from('.set .loose, .set .strict', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.fz-plot', start: 'top 82%' } })
-        SplitText.create('.hero h1', { type: 'words,chars', mask: 'words', autoSplit: true, onSplit: (s) => gsap.from(s.chars, { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.022 }) })
-        ScrollTrigger.refresh()
-      }))
-      return () => { alive = false; gsap.ticker.remove(tick); l.destroy() }
-    })
-  }, { scope: root })
   return (
-    <div ref={root}>
+    <>
       <Sure />
       <a className="skip" href="#work">Skip to projects</a>
       <header className="top"><a href="#top">Sai Sharan</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
@@ -143,6 +117,6 @@ export default function App() {
         <p>If I’m slow to reply I’m probably in a ranked match.</p>
         <p className="links"><a href="https://github.com/Sharankaranam">GitHub</a><a href="https://www.linkedin.com/in/sharankaranam">LinkedIn</a><a href="https://orcid.org/0009-0007-2073-9768">ORCID</a><a href="https://x.com/Sharan_karanam">X</a></p>
       </footer>
-    </div>
+    </>
   )
 }

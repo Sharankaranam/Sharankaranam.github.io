@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { animated, useSpring } from '@react-spring/web'
-import { NumberTicker } from './NumberTicker'
 import load from '@/data/load.json'
 
 /** True on wide screens. Starts true so the prerendered page matches. */
@@ -68,7 +66,6 @@ const Q = [
 export function LoadDemo() {
   const [w, setW] = useState([1, 1, 1, 1])
   const [lo, hi, score] = (load as Record<string, number[]>)[w.join('')]
-  const s = useSpring({ left: `${lo}%`, width: `${hi - lo}%`, mid: `${score}%`, config: { tension: 210, friction: 26 } })
   const lost = hi - lo > 99
   const pick = (i: number) => (
     <span className="word"><b aria-hidden="true">{Q[i][1][w[i]].toLowerCase()}</b>
@@ -80,10 +77,10 @@ export function LoadDemo() {
       <p className="sentence">Today I feel {pick(0)} and <span className="nb">{pick(1)},</span> my sleep was <span className="nb">{pick(2)},</span> and the work is <span className="nb">{pick(3)}.</span></p>
       <p className="hint">Change any underlined word.</p>
       <div className="score" aria-live="polite">
-        <strong><NumberTicker value={score} startValue={0} decimalPlaces={1} className="tick" /></strong>
+        <strong><span className="tick">{score.toFixed(1)}</span></strong>
         <div><p><b>{score > 65 ? 'Move the deep work to tomorrow.' : score > 35 ? 'Keep one deep task today.' : 'Keep the full plan.'}</b></p><p>{lost ? 'No rule is certain here. It could be anything from 0 to 100.' : `The load is somewhere between ${Math.round(lo)} and ${Math.round(hi)} out of 100.`}</p></div>
       </div>
-      <div className="bar" aria-hidden="true"><animated.i style={{ left: s.left, width: s.width }} /><animated.b style={{ left: s.mid }} /></div>
+      <div className="bar" aria-hidden="true"><i style={{ left: `${lo}%`, width: `${hi - lo}%` }} /><b style={{ left: `${score}%` }} /></div>
     </div>
   )
 }
@@ -141,7 +138,6 @@ export function GestureStage() {
   const [held, setHeld] = useState(false)
   const drag = useRef<{ dx: number; dy: number } | null>(null)
   const at = p ?? START
-  const s = useSpring({ x: at.x, y: at.y, rot, k: big ? 1 : 0.68, config: held ? { tension: 900, friction: 50 } : { tension: 200, friction: 21 } })
   const done = Math.hypot(at.x - GOAL.x, at.y - GOAL.y) < 30 && rot % 90 === 0 && big
   const pt = (e: PointerEvent) => { const b = box.current!.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top } }
   const end = () => { drag.current = null; setHeld(false) }
@@ -149,7 +145,7 @@ export function GestureStage() {
     <>
       <div className="desk" ref={box}>
         <div className="slot" style={{ left: GOAL.x, top: GOAL.y, width: d, height: d }} />
-        <animated.div className={`piece ${done ? 'done' : ''}`} role="img" aria-label="A square to fit into the outline" style={{ width: d, height: d, x: s.x, y: s.y, rotate: s.rot, scale: s.k }}
+        <div className={`piece ${done ? 'done' : ''} ${held ? 'held' : ''}`} role="img" aria-label="A square to fit into the outline" style={{ width: d, height: d, translate: `${at.x}px ${at.y}px`, rotate: `${rot}deg`, scale: big ? 1 : 0.68 }}
           onPointerDown={(e) => { const a = pt(e); drag.current = { dx: a.x - at.x, dy: a.y - at.y }; setHeld(true); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) }}
           onPointerMove={(e) => { if (!drag.current) return; const a = pt(e); setP({ x: Math.max(0, Math.min(z.w - d, a.x - drag.current.dx)), y: Math.max(0, Math.min(z.h - d, a.y - drag.current.dy)) }) }}
           onPointerUp={end} onPointerCancel={end} />

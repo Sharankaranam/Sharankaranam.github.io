@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { animated, useSpring } from '@react-spring/web'
 
 // The real fatigue sets of the load manager (backend/fuzzy_engine/it2_sets.py):
 // four corners for the loosest meaning of each word and four for the strictest.
@@ -26,7 +25,6 @@ export function read(x: number) {
 
 export default function FuzzyHero() {
   const [x, setX] = useState(64)
-  const { left } = useSpring({ from: { left: 8 }, to: { left: x }, config: { tension: 170, friction: 24 } })
   const { r, text } = read(x)
   return (
     <div className="fz">
@@ -48,7 +46,7 @@ export default function FuzzyHero() {
             </g>
           ))}
         </svg>
-        <animated.div className="fz-mark" style={{ left: left.to((v) => `${v}%`) }}><span>{x}</span></animated.div>
+        <div className="fz-mark" style={{ left: `${x}%` }}><span>{x}</span></div>
         <input id="tired" type="range" min={0} max={100} value={x} onChange={(e) => setX(+e.target.value)} aria-valuetext={`${x} out of 100. ${text}`} />
       </div>
     </div>
