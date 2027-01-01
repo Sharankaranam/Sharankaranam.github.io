@@ -42,11 +42,13 @@ export default function Guess() {
       if (at?.closest('#work')) seen.current.work += 0.5
       else if (at?.closest('#about')) seen.current.about += 0.5
     }, 500)
-    const t = (e: Event) => { if ((e.target as Element).closest('.demo button, .demo input, .piece')) seen.current.tries++ }
+    const t = (e: Event) => { if ((e.target as Element).closest('.demo button, .piece')) seen.current.tries++ }
     document.addEventListener('click', t)
+    const c = (e: Event) => { if ((e.target as Element).closest('.demo select, .demo input')) seen.current.tries++ }
+    document.addEventListener('change', c)
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setG(guess(seen.current)); io.disconnect() } }, { threshold: 0.5 })
     io.observe(box.current!)
-    return () => { clearInterval(id); document.removeEventListener('click', t); io.disconnect() }
+    return () => { clearInterval(id); document.removeEventListener('click', t); document.removeEventListener('change', c); io.disconnect() }
   }, [])
   return (
     <section className={`guess ${g ? 'in' : ''}`} ref={box} aria-labelledby="guess">
@@ -55,7 +57,7 @@ export default function Guess() {
       <div className="g-bar" aria-hidden="true"><i style={g ? { left: `${g.lo}%`, right: `${100 - g.hi}%` } : undefined} /></div>
       <p className="g-why">{g ? <><b>{g.lo} to {g.hi}% sure</b>, because {g.why}.</> : 'One moment.'}</p>
       <div className="row g-ans" aria-live="polite">
-        {said ? <p>{said === 'yes' ? 'Good. Now you know how I like my programs: with a reason.' : 'Fair enough. I did say I wasn’t sure.'}</p>
+        {said ? <p>{said === 'yes' ? (g?.who === 'You might be hiring.' ? 'Good, because I’m looking for an internship or a full-time role. Write to me, just below.' : 'Good. Now you know how I like my programs: with a reason.') : 'Fair enough. I did say I wasn’t sure.'}</p>
           : <><button className="btn" onClick={() => setSaid('yes')}>You got me</button><button className="btn quiet" onClick={() => setSaid('no')}>Not even close</button></>}
       </div>
       <p className="g-small">It only used the time you spent on this page. Nothing was saved or sent.</p>
