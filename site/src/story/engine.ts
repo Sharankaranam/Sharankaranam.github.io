@@ -13,14 +13,17 @@ export function startFilm(film: HTMLElement, frame: Frame, caps: [string, number
   const seen = new Map<string, HTMLElement[]>()
   const q = (s: string) => { let e = seen.get(s); if (!e) seen.set(s, (e = [...film.querySelectorAll<HTMLElement>(s)])); return e }
   const [obj] = q('.o-obj'), [h1] = q('h1'), [hint] = q('.o-hint'), [flood] = q('.o-flood'), [end] = q('.o-end'), [small] = q('.o-end small'), [from] = q('[data-flood]'), C = q('.o-cap')
-  const k: Kit = { W: 0, phone: false, q, cam: ({ x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0 }) => { obj.style.transform = `translate3d(${x * k.W}px,${y * k.W}px,${z * k.W}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)` } }
+  // how far the object still waits below the screen, in pixels: the title has the screen to itself first
+  let below = 0
+  const k: Kit = { W: 0, phone: false, q, cam: ({ x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0 }) => { obj.style.transform = `translate3d(${x * k.W}px,${y * k.W + below}px,${z * k.W}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)` } }
   const size = () => { k.W = obj.offsetWidth; k.phone = innerWidth <= 820 }
   if (still !== undefined) { size(); frame(still, k); after(true); return () => {} }
   const draw = (p: number) => {
-    fade(h1, 1 - part(p, 0.05, 0.13)); h1.style.transform = `translateZ(${mix(0, 640, part(p, 0, 0.15))}px)`
+    fade(h1, 1 - part(p, 0.025, 0.065)); h1.style.transform = `translateZ(${mix(0, 420, part(p, 0, 0.07))}px)`
+    below = (1 - part(p, 0.018, 0.112)) * (innerHeight * 1.5 + k.W)
     fade(hint, 1 - part(p, 0, 0.03))
     frame(p, k)
-    caps.forEach(([, a, b], i) => { const o = show(p, a, b); fade(C[i], o); C[i].style.transform = `translate3d(0,${(1 - o) * (p < (a + b) / 2 ? 46 : -46)}px,0)` })
+    caps.forEach(([, a, b], i) => { const o = show(p, Math.max(a, 0.11), b); fade(C[i], o); C[i].style.transform = `translate3d(0,${(1 - o) * (p < (a + b) / 2 ? 46 : -46)}px,0)` })
     // the colour grows out of one part of the object until it fills the screen
     const f = part(p, 0.78, 0.86); flood.style.visibility = f > 0 ? 'visible' : 'hidden'
     if (f > 0) { const b = from.getBoundingClientRect(); flood.style.transform = `translate3d(${mix(b.left, 0, f)}px,${mix(b.top, 0, f)}px,0) scale(${mix(b.width / innerWidth, 1, f)},${mix(b.height / innerHeight, 1, f)})` }

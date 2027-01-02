@@ -81,7 +81,7 @@ const AFTER: Record<string, string> = {
 export default function Story({ id }: { id: string }) {
   const film = useRef<HTMLDivElement>(null)
   const [after, setAfter] = useState(false)
-  const i = PROJECTS.findIndex((p) => p.id === id), p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length], s = SCENES[id]
+  const i = PROJECTS.findIndex((p) => p.id === id), p = PROJECTS[i], next = PROJECTS[i + 1], s = SCENES[id]
   const n = Math.max(...s.flap.map((f) => f.length)) + (s.unit ? 1.3 : 0)
   useEffect(() => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -114,9 +114,14 @@ export default function Story({ id }: { id: string }) {
         </section>
       </main>
       <nav className="next" aria-label="More projects">
-        <p>Next project</p>
-        <a className="big" href={`/${next.id}/`}><span style={{ viewTransitionName: next.id }}>{next.name}</span></a>
-        <p><a href="/">All projects</a></p>
+        {next ? <>
+          <p>Next project</p>
+          <a className="big" href={`/${next.id}/`}><span style={{ viewTransitionName: next.id }}>{next.name}</span></a>
+          <p><a href="/">All projects</a></p>
+        </> : <>
+          <p>That was the last one.</p>
+          <a className="big" href="/">Back to home</a>
+        </>}
       </nav>
     </>
   )
