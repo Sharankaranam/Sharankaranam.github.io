@@ -3,12 +3,12 @@ import day from '@/data/day.json'
 
 // Prices of one simulated winter day in Rp./kWh, 96 quarter hours, from the project's own data.
 // PLAN is what its real scheduler returned for these three devices, one at a time.
-const DEV = [
+export const DEV = [
   { name: 'Car', kw: 7.4, len: 12 },
   { name: 'Heat pump', kw: 2.5, len: 16 },
   { name: 'Laundry', kw: 2.5, len: 8 },
 ]
-const HOME = [72, 68, 76]
+export const HOME = [72, 68, 76]
 export const PLAN = [0, 12, 88]
 const MAX = Math.max(...day)
 export const cost = (at: number[]) => at.reduce((s, a, i) => { for (let k = a; k < a + DEV[i].len; k++) s += (day[k] * DEV[i].kw * 0.25) / 100; return s }, 0)

@@ -3,7 +3,7 @@ import { useState } from 'react'
 // The real fatigue sets of the load manager (backend/fuzzy_engine/it2_sets.py):
 // four corners for the loosest meaning of each word and four for the strictest.
 type Four = [number, number, number, number]
-const SETS: { word: string; key: string; loose: Four; strict: Four }[] = [
+export const SETS: { word: string; key: string; loose: Four; strict: Four }[] = [
   { word: 'energized', key: 'amber', loose: [0, 0, 30, 50], strict: [0, 0, 20, 40] },
   { word: 'drained', key: 'tomato', loose: [30, 45, 55, 70], strict: [40, 50, 50, 60] },
   { word: 'exhausted', key: 'violet', loose: [55, 75, 100, 100], strict: [65, 85, 100, 100] },
@@ -11,7 +11,7 @@ const SETS: { word: string; key: string; loose: Four; strict: Four }[] = [
 const fit = (x: number, [a, b, c, d]: Four) =>
   x < a || x > d ? 0 : x < b ? (x - a) / (b - a) : x <= c ? 1 : (d - x) / (d - c)
 const H = 300
-const poly = ([a, b, c, d]: Four) =>
+export const poly = ([a, b, c, d]: Four) =>
   `M${a * 10} ${H}L${b * 10} 20L${c * 10} 20L${d * 10} ${H}Z`
 
 export function read(x: number) {

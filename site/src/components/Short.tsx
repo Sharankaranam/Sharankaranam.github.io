@@ -1,12 +1,12 @@
 import { GMAIL } from './Mail'
-import type { P } from '../App'
+import type { P } from '../projects'
 
 const GH = 'https://github.com/'
-const LINE: Record<string, string> = {
+export const LINE: Record<string, string> = {
   citeright: 'Checks if a cited paper really says it. Now admits “I don’t know” to 83% of questions with no answer, up from 63%.',
   matching: 'Learns who fits where by trying, even when a college has several seats.',
   voice: 'Moves objects when you point and talk.',
-  tariff: 'Runs your appliances at the right hours: CHF 5.75, not 11.80 in the evening peak, on a simulated day.',
+  tariff: 'Runs your appliances at the right hours: CHF 5.75, not 11.13 when it all starts in the evening, on a simulated day.',
   load: 'Plans your day from words like “drained”, not numbers.',
   yoga: 'Teaches five poses, one step at a time.',
 }
@@ -22,11 +22,11 @@ export default function Short({ projects }: { projects: P[] }) {
       <ul className="s-rows">{projects.map((p) => (
         <li key={p.id} className={p.tone}>
           <details name="project">
-            <summary><h2>{p.name}</h2><span>{LINE[p.id]}</span><i aria-hidden="true" /></summary>
+            <summary><h2><a className="opens" href={`/${p.id}/`} style={{ viewTransitionName: p.id }}>{p.name}</a></h2><span>{LINE[p.id]}</span><i aria-hidden="true" /></summary>
             <div className="s-open">
               <p>{p.body}</p>
               <div><p>{p.made}</p>
-                <p className="links">{p.links.map(([t, h]) => <a key={h} href={h} target="_blank" rel="noreferrer">{t}<span className="sr"> for {p.name}, opens in a new tab</span></a>)}<a href={`#${p.id}`}>See it on the full page</a></p></div>
+                <p className="links"><a href={`/${p.id}/`}>Watch how it works<span className="sr">: {p.name}</span></a>{p.links.map(([t, h]) => <a key={h} href={h} target="_blank" rel="noreferrer">{t}<span className="sr"> for {p.name}, opens in a new tab</span></a>)}<a href={`#${p.id}`}>See it on the full page</a></p></div>
             </div>
           </details>
           <a className="s-print" href={p.links.at(-1)![1]}>Code</a>

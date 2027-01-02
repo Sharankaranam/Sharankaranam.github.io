@@ -193,3 +193,8 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:no-preference){.s-rows details{interpolate-size:allow-keywords}.s-rows details::details-content{height:0;overflow:clip;transition:height .35s cubic-bezier(.2,.8,.2,1),content-visibility .35s allow-discrete}.s-rows details[open]::details-content{height:auto}}
 @media screen and (max-width:899px){.s-top,.s-facts,.s-open{grid-template-columns:1fr}.s-rows summary{grid-template-columns:1fr;padding-block:20px}.s-rows summary span{max-width:none}.s-rows i{top:26px;translate:0}.s-open>p,.s-open>div{grid-column:1}.s-open{padding-top:0;padding-bottom:28px}.short h1{font-size:clamp(3rem,16vw,6rem);max-width:none}.short h2{font-size:1.9rem}}
 @media print{@page{size:A4 landscape;margin:0}:focus-visible{outline:0}html{font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.short{min-height:0;height:99vh}.s-rows{flex:1;display:grid;grid-auto-rows:minmax(0,1fr)}.s-rows li{position:relative;display:grid;align-items:center}.s-rows i,.s-open,.s-more,.sure{display:none}.s-print{display:block;position:absolute;right:var(--pad);top:50%;translate:0 -50%}.s-facts{padding-bottom:22px}}
+
+/* each project name opens its story, and grows into that page's title */
+@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}
+.opens{display:inline-block;text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.13em}.opens:hover{text-decoration-thickness:.09em}

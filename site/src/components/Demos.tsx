@@ -90,18 +90,18 @@ const K = 4
 const TRUE = [[0.82, 0.35, 0.5, 0.2], [0.3, 0.42, 0.78, 0.55], [0.6, 0.74, 0.25, 0.4], [0.45, 0.2, 0.38, 0.7]]
 const PERMS = (() => { const o: number[][] = []; const go = (a: number[], r: number[]) => (r.length ? r.forEach((x, i) => go([...a, x], [...r.slice(0, i), ...r.slice(i + 1)])) : o.push(a)); go([], [0, 1, 2, 3]); return o })()
 const total = (p: number[], m: number[][]) => p.reduce((s, c, i) => s + m[i][c], 0)
-const BEST = PERMS.reduce((a, b) => (total(b, TRUE) > total(a, TRUE) ? b : a))
+export const BEST = PERMS.reduce((a, b) => (total(b, TRUE) > total(a, TRUE) ? b : a))
 type S = { t: number; n: number[][]; mu: number[][]; pick: number[] | null; regret: number }
-const zero = (): S => ({ t: 0, n: TRUE.map((r) => r.map(() => 0)), mu: TRUE.map((r) => r.map(() => 0)), pick: null, regret: 0 })
-export function step(s: S): S {
+export const zero = (): S => ({ t: 0, n: TRUE.map((r) => r.map(() => 0)), mu: TRUE.map((r) => r.map(() => 0)), pick: null, regret: 0 })
+export function step(s: S, rnd: () => number = Math.random): S {
   const t = s.t + 1
   const ucb = s.mu.map((r, i) => r.map((m, j) => (s.n[i][j] ? Math.min(1, m + Math.sqrt((1.5 * Math.log(t)) / s.n[i][j])) : 2)))
   const pick = PERMS.reduce((a, b) => (total(b, ucb) > total(a, ucb) ? b : a))
   const n = s.n.map((r) => [...r]), mu = s.mu.map((r) => [...r])
-  pick.forEach((c, i) => { const y = Math.random() < TRUE[i][c] ? 1 : 0; n[i][c]++; mu[i][c] += (y - mu[i][c]) / n[i][c] })
+  pick.forEach((c, i) => { const y = rnd() < TRUE[i][c] ? 1 : 0; n[i][c]++; mu[i][c] += (y - mu[i][c]) / n[i][c] })
   return { t, n, mu, pick, regret: s.regret + total(BEST, TRUE) - total(pick, TRUE) }
 }
-const WHO = ['Ana', 'Bo', 'Cem', 'Dee'], WHERE = ['Arts', 'Law', 'Math', 'Bio']
+export const WHO = ['Ana', 'Bo', 'Cem', 'Dee'], WHERE = ['Arts', 'Law', 'Math', 'Bio']
 export function BanditDemo() {
   const [s, setS] = useState(zero)
   const wide = useWide()
@@ -165,14 +165,14 @@ export function GestureStage() {
 
 /* ---------- Yoga trainer: the five poses in a row ---------- */
 // head, neck, hip, elbow L, hand L, elbow R, hand R, knee L, foot L, knee R, foot R
-const POSES: [string, string, number[]][] = [
+export const POSES: [string, string, number[]][] = [
   ['Mountain', 'Tadasana', [200, 52, 200, 84, 200, 172, 176, 128, 170, 170, 224, 128, 230, 170, 190, 232, 188, 292, 210, 232, 212, 292]],
   ['Tree', 'Vrikshasana', [200, 62, 200, 94, 200, 176, 152, 62, 196, 12, 248, 62, 204, 12, 200, 234, 200, 292, 252, 208, 206, 226]],
   ['Warrior 1', 'Virabhadrasana I', [190, 78, 190, 110, 194, 190, 176, 66, 184, 24, 206, 66, 198, 24, 130, 216, 128, 292, 250, 242, 306, 292]],
   ['Warrior 2', 'Virabhadrasana II', [200, 78, 200, 110, 200, 192, 140, 112, 80, 112, 260, 112, 320, 112, 132, 216, 128, 292, 256, 242, 312, 292]],
   ['Chair', 'Utkatasana', [214, 84, 206, 114, 168, 192, 236, 84, 262, 48, 240, 88, 268, 54, 232, 216, 202, 292, 238, 218, 210, 292]],
 ]
-const BONES = [[1, 2], [1, 3], [3, 4], [1, 5], [5, 6], [2, 7], [7, 8], [2, 9], [9, 10]]
+export const BONES = [[1, 2], [1, 3], [3, 4], [1, 5], [5, 6], [2, 7], [7, 8], [2, 9], [9, 10]]
 export function YogaDemo() {
   return (
     <ul className="poses">{POSES.map(([name, sk, j]) => (
