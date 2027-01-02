@@ -1,13 +1,14 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import FuzzyHero from './components/FuzzyHero'
 import Guess, { Sure } from './components/Guess'
+import Short from './components/Short'
 import Tariff from './components/Tariff'
 import Mail from './components/Mail'
 import { BanditDemo, CiteDemo, CiteResults, GestureStage, LoadDemo, YogaDemo } from './components/Demos'
 
 
 const GH = 'https://github.com/'
-type P = { id: string; name: string; tone: string; body: ReactNode; made: string; links: [string, string][]; demo: ReactNode }
+export type P = { id: string; name: string; tone: string; body: ReactNode; made: string; demoNote?: string; links: [string, string][]; demo: ReactNode }
 const PROJECTS: P[] = [
   {
     id: 'citeright', name: 'CiteRight', tone: 'ink', demo: <><CiteDemo /><CiteResults /></>,
@@ -18,7 +19,7 @@ const PROJECTS: P[] = [
   {
     id: 'matching', name: 'Matching bandits', tone: 'paper', demo: <BanditDemo />,
     body: 'Who should go to which college, if you only find out how good a match is by trying it? This reproduces CombUCB1, then pushes it further: colleges with more than one seat, and rewards that depend on the whole group.',
-    made: 'Online learning, 2026. Python notebooks. This small version runs in your browser.',
+    made: 'Online learning, 2026. Python notebooks.', demoNote: 'This small version runs in your browser.',
     links: [['Code and report', GH + 'sssstong55t-sudo/CombUCB1-for-Matching-Bandits']],
   },
   {
@@ -30,13 +31,13 @@ const PROJECTS: P[] = [
   {
     id: 'tariff', name: 'Tariff scheduler', tone: 'amber', demo: <Tariff />,
     body: 'If electricity costs something different every 15 minutes, when do you charge the car? This works it out for the car, the heat pump and the laundry, without tripping the breaker.',
-    made: 'Energy, 2026. Python, FastAPI, React. The prices are a simulated winter day, and the plan comes from its real scheduler.',
+    made: 'Energy, 2026. Python, FastAPI, React.', demoNote: 'The prices are a simulated winter day, and the plan comes from its real scheduler.',
     links: [['Code', GH + 'Sharankaranam/Urban_Computing-2026']],
   },
   {
     id: 'load', name: 'Load manager', tone: 'tomato', demo: <LoadDemo />,
     body: '“Rate your stress from 1 to 10” is a strange thing to ask a person. Here you use words like drained or pressured, and it does the maths on what those words might mean before telling you to take something off your plate.',
-    made: 'Fuzzy logic, 2026. Python, FastAPI, Next.js. The numbers here come from its real engine.',
+    made: 'Fuzzy logic, 2026. Python, FastAPI, Next.js.', demoNote: 'The numbers here come from its real engine.',
     links: [['Code', GH + 'Sharankaranam/Computing-with-Words-CWW-Behavioral-Load-Manager']],
   },
   {
@@ -58,6 +59,14 @@ const T0 = 2021, T1 = 2028.25, NOW = 2027
 const pos = (y: number) => `${((y - T0) / (T1 - T0)) * 100}%`
 
 export default function App() {
+  const [short, setShort] = useState(false)
+  useEffect(() => {
+    const f = () => { const s = location.hash === '#short'; setShort(s); if (s) scrollTo({ top: 0, behavior: 'instant' }) }
+    f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
+  }, [])
+  // Coming back from the short version, the target only exists after the full page is drawn.
+  useEffect(() => { if (!short && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }) }, [short])
+  if (short) return <Short projects={PROJECTS} />
   return (
     <>
       <Sure />
@@ -68,7 +77,8 @@ export default function App() {
           <h1>Sai Sharan Karanam</h1>
           <div className="hello">
             <div><p className="lede">I like programs that admit when they’re not sure.</p>
-            <p className="seek">I’m looking for an internship or a full-time role in AI and machine learning. <a href="#contact">Write to me</a></p></div>
+            <p className="seek">I’m looking for an internship or a full-time role in AI and machine learning. <a href="#contact">Write to me</a></p>
+            <p className="hurry">In a hurry? <a href="#short">Read the one-minute version</a></p></div>
             <p>I’m doing my master’s in computer science at the University of Neuchâtel. Most of what I build ends up circling the same question: can the program tell you <em>why</em> it said that?</p>
           </div>
         </section>
@@ -79,7 +89,7 @@ export default function App() {
               <div className="ptext">
                 <h2 id={p.id}>{p.name}</h2>
                 <div className="pbody"><p>{p.body}</p>
-                <p className="made">{p.made}</p>
+                <p className="made">{p.made} {p.demoNote}</p>
                 <p className="links">{p.links.map(([t, h]) => <a key={h} href={h} target="_blank" rel="noreferrer">{t}<span className="sr"> for {p.name}, opens in a new tab</span></a>)}</p></div>
               </div>
               {p.demo}

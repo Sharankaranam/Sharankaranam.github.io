@@ -127,7 +127,7 @@ export function BanditDemo() {
 export function GestureStage() {
   const box = useRef<HTMLDivElement>(null)
   const [z, setZ] = useState({ w: 1440, h: 760 })
-  useEffect(() => { const f = () => setZ({ w: box.current!.clientWidth, h: box.current!.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(box.current!); return () => o.disconnect() }, [])
+  useEffect(() => { const el = box.current!, f = () => setZ({ w: el.clientWidth, h: el.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(el); return () => o.disconnect() }, [])
   const wide = z.w >= 900, d = wide ? 190 : 104
   const START = wide ? { x: z.w * 0.55, y: z.h - d - 110 } : { x: 34, y: z.h - d - 54 }
   const GOAL = wide ? { x: z.w - d - 130, y: 120 } : { x: z.w - d - 34, y: z.h - d - 170 }
