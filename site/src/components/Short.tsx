@@ -26,7 +26,7 @@ export default function Short({ projects }: { projects: P[] }) {
             <div className="s-open">
               <p>{p.body}</p>
               <div><p>{p.made}</p>
-                <p className="links"><a href={`/${p.id}/`}>Watch how it works<span className="sr">: {p.name}</span></a>{p.links.map(([t, h]) => <a key={h} href={h} target="_blank" rel="noreferrer">{t}<span className="sr"> for {p.name}, opens in a new tab</span></a>)}<a href={`#${p.id}`}>Try the demo<span className="sr"> of {p.name}</span></a></p></div>
+                <p className="links"><a href={`/${p.id}/`}>Watch how it works<span className="sr">: {p.name}</span></a>{p.links.map(([t, h]) => <a key={h} href={h} target="_blank" rel="noreferrer">{t}<span className="sr"> for {p.name}, opens in a new tab</span></a>)}{!p.links.some(([t]) => t === 'Try the demo') && <a href={`#${p.id}`}>Try the demo<span className="sr"> of {p.name}</span></a>}</p></div>
             </div>
           </details>
           <a className="s-print" href={p.links.at(-1)![1]}>Code</a>

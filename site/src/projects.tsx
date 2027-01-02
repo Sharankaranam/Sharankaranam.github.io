@@ -39,7 +39,7 @@ export const PROJECTS: P[] = [
     id: 'yoga', name: 'Yoga trainer', tone: 'paper', demo: <YogaDemo />,
     body: 'A website that teaches five basic yoga poses, one step at a time, with a practice mode to follow along.',
     made: 'Web app, 2025. JavaScript.',
-    links: [['Open the site', 'https://trailblazers-kare.github.io/'], ['Code', GH + 'Trailblazers-KARE/Trailblazers-KARE.github.io']],
+    links: [['Try the demo', 'https://trailblazers-kare.github.io/'], ['Code', GH + 'Trailblazers-KARE/Trailblazers-KARE.github.io']],
   },
 ]
 
