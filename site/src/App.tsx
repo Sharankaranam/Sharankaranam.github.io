@@ -58,21 +58,28 @@ const LOG: [string, string, string, number, number][] = [
 const T0 = 2021, T1 = 2028.25, NOW = 2027
 const pos = (y: number) => `${((y - T0) / (T1 - T0)) * 100}%`
 
+const FULL = ['full', 'work', 'about', 'contact', ...PROJECTS.map((p) => p.id)]
+
 export default function App() {
-  const [short, setShort] = useState(false)
+  // The short version is the main page. Only links into the full page open the full page.
+  const [full, setFull] = useState(false)
   useEffect(() => {
-    const f = () => { const s = location.hash === '#short'; setShort(s); if (s) scrollTo({ top: 0, behavior: 'instant' }) }
+    const f = () => setFull(FULL.includes(location.hash.slice(1)))
     f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
   }, [])
-  // Coming back from the short version, the target only exists after the full page is drawn.
-  useEffect(() => { if (!short && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }) }, [short])
-  if (short) return <Short projects={PROJECTS} />
+  // After a switch the browser can't scroll by itself: the target has only just been drawn.
+  useEffect(() => {
+    if (full) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    else if (location.hash) scrollTo({ top: 0, behavior: 'instant' })
+  }, [full])
+  if (!full) return <Short projects={PROJECTS} />
   return (
     <>
       <Sure />
+      <span id="full" />
       <a className="skip" href="#work">Skip to projects</a>
-      <header className="top"><a href="#top">Sai Sharan</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-      <main id="top">
+      <header className="top"><a href="#full">Sai Sharan</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+      <main>
         <section className="hero">
           <h1>Sai Sharan Karanam</h1>
           <div className="hello">

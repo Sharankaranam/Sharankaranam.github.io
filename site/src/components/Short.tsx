@@ -17,7 +17,7 @@ export default function Short({ projects }: { projects: P[] }) {
     <main className="short" id="short">
       <div className="s-top">
         <h1>Sai Sharan Karanam</h1>
-        <p>Master’s student in computer science at the University of Neuchâtel. <b>Looking for an internship or a full-time role in AI and machine learning.</b></p>
+        <p>Master’s student in computer science at the University of Neuchâtel. <b>Looking for an internship or a full-time role in AI and machine learning.</b> Have five minutes? <a href="#full">See the full version, with demos</a></p>
       </div>
       <ul className="s-rows">{projects.map((p) => (
         <li key={p.id} className={p.tone}>
@@ -35,7 +35,7 @@ export default function Short({ projects }: { projects: P[] }) {
         <div><dt>Published</dt><dd><a href="https://doi.org/10.1109/iceti63946.2024.10777159" target="_blank" rel="noreferrer">Yoga poses with PoseNet</a>, IEEE 2024, first author<br /><a href="https://doi.org/10.1109/icacrs58579.2023.10405118" target="_blank" rel="noreferrer">Traffic with YOLOv8</a>, IEEE 2023</dd></div>
         <div><dt>Write to me</dt><dd><a href={GMAIL} target="_blank" rel="noreferrer">karanamsaisharan@gmail.com</a><br /><a href={GH + 'Sharankaranam'}>GitHub</a>, <a href="https://www.linkedin.com/in/sharankaranam">LinkedIn</a></dd></div>
       </dl>
-      <p className="s-more"><a className="btn" href="#top">I have five minutes</a><button className="btn" onClick={() => print()}>Save as PDF</button></p>
+      <p className="s-more"><a className="btn" href="#full">See the full version</a><button className="btn" onClick={() => print()}>Save as PDF</button></p>
     </main>
   )
 }
