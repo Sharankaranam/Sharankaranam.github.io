@@ -1,5 +1,5 @@
 import { GMAIL } from './Mail'
-import type { P } from '../projects'
+import { MORE, type P } from '../projects'
 
 const GH = 'https://github.com/'
 export const LINE: Record<string, string> = {
@@ -33,6 +33,7 @@ export default function Short({ projects }: { projects: P[] }) {
         </li>))}</ul>
       <dl className="s-facts">
         <div><dt>Published</dt><dd><a href="https://doi.org/10.1109/iceti63946.2024.10777159" target="_blank" rel="noreferrer">Yoga poses with PoseNet</a>, IEEE 2024, first author<br /><a href="https://doi.org/10.1109/icacrs58579.2023.10405118" target="_blank" rel="noreferrer">Traffic with YOLOv8</a>, IEEE 2023</dd></div>
+        <div><dt>More projects</dt><dd>{MORE.map((p, i) => <span key={p.href}>{i > 0 && ', '}<a href={p.href} target="_blank" rel="noreferrer">{p.name}</a></span>)}</dd></div>
         <div><dt>Write to me</dt><dd><a href={GMAIL} target="_blank" rel="noreferrer">karanamsaisharan@gmail.com</a><br /><a href={GH + 'Sharankaranam'}>GitHub</a>, <a href="https://www.linkedin.com/in/sharankaranam">LinkedIn</a></dd></div>
       </dl>
       <p className="s-more"><a className="btn" href="#full">See the full version</a><button className="btn" onClick={() => print()}>Save as PDF</button></p>

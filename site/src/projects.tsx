@@ -42,3 +42,11 @@ export const PROJECTS: P[] = [
     links: [['Open the site', 'https://trailblazers-kare.github.io/'], ['Code', GH + 'Trailblazers-KARE/Trailblazers-KARE.github.io']],
   },
 ]
+
+/** Smaller projects: a name, what it does, and the code. */
+export const MORE: { name: string; line: string; href: string }[] = [
+  { name: 'Churn in words', line: 'Scores how likely a phone customer is to leave, and says why in plain sentences. Python, Streamlit.', href: GH + 'Sharankaranam/SSC_S2026_8' },
+  { name: 'Swiss stopover finder', line: 'Ranks restaurants, hotels and restrooms in Bern by how tired, hungry or short of money you are. JavaScript.', href: GH + 'Sharankaranam/FSS-II-S2026' },
+  { name: 'Traffic counter', line: 'Counts the vehicles that cross a line in a video. Python, YOLOv8.', href: GH + 'Sharankaranam/Traffic-Analysis-Using-YOLOV8' },
+  { name: 'Hand sign reader', line: 'Reads letters and numbers signed in front of a webcam. Python, TensorFlow.', href: GH + 'Sharankaranam/Hand_gesture_recognitoin' },
+]

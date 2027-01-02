@@ -3,7 +3,7 @@ import FuzzyHero from './components/FuzzyHero'
 import Guess, { Sure } from './components/Guess'
 import Short from './components/Short'
 import Mail from './components/Mail'
-import { PROJECTS } from './projects'
+import { MORE, PROJECTS } from './projects'
 
 // Bars run from 2021 to early 2028: start and end in years, for the drawing only.
 const LOG: [string, string, string, number, number][] = [
@@ -81,6 +81,8 @@ export default function App() {
                 <li><a href="https://doi.org/10.1109/iceti63946.2024.10777159" target="_blank" rel="noreferrer">Yoga Pose Estimation using PoseNet Model</a> IEEE, 2024. First author.</li>
                 <li><a href="https://doi.org/10.1109/icacrs58579.2023.10405118" target="_blank" rel="noreferrer">Analysis of Traffic Management System using YOLOv8</a> IEEE, 2023. Co-author.</li>
               </ul></div>
+            <div><h3>More projects</h3>
+              <ul className="pubs">{MORE.map((p) => <li key={p.href}><a href={p.href} target="_blank" rel="noreferrer">{p.name}</a> {p.line}</li>)}</ul></div>
             <div><h3>Also</h3><p>Top 5 in CODE-RUSH 2024, a national contest by IBM.</p>
             <p>I mostly work in Python, with PyTorch and TensorFlow. I speak English, Hindi and Telugu.</p></div>
           </div>
