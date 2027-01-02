@@ -198,3 +198,4 @@ html{scroll-behavior:smooth}
 @view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}
 .opens{display:inline-block;text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.13em}.opens:hover{text-decoration-thickness:.09em}
+.pubs a.code{display:inline;font-weight:inherit}

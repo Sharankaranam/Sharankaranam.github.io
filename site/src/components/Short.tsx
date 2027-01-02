@@ -26,14 +26,14 @@ export default function Short({ projects }: { projects: P[] }) {
             <div className="s-open">
               <p>{p.body}</p>
               <div><p>{p.made}</p>
-                <p className="links"><a href={`/${p.id}/`}>Watch how it works<span className="sr">: {p.name}</span></a>{p.links.map(([t, h]) => <a key={h} href={h} target="_blank" rel="noreferrer">{t}<span className="sr"> for {p.name}, opens in a new tab</span></a>)}<a href={`#${p.id}`}>See it on the full page</a></p></div>
+                <p className="links"><a href={`/${p.id}/`}>Watch how it works<span className="sr">: {p.name}</span></a>{p.links.map(([t, h]) => <a key={h} href={h} target="_blank" rel="noreferrer">{t}<span className="sr"> for {p.name}, opens in a new tab</span></a>)}<a href={`#${p.id}`}>Try the demo<span className="sr"> of {p.name}</span></a></p></div>
             </div>
           </details>
           <a className="s-print" href={p.links.at(-1)![1]}>Code</a>
         </li>))}</ul>
       <dl className="s-facts">
         <div><dt>Published</dt><dd><a href="https://doi.org/10.1109/iceti63946.2024.10777159" target="_blank" rel="noreferrer">Yoga poses with PoseNet</a>, IEEE 2024, first author<br /><a href="https://doi.org/10.1109/icacrs58579.2023.10405118" target="_blank" rel="noreferrer">Traffic with YOLOv8</a>, IEEE 2023</dd></div>
-        <div><dt>More projects</dt><dd>{MORE.map((p, i) => <span key={p.href}>{i > 0 && ', '}<a href={p.live ?? p.href} target="_blank" rel="noreferrer">{p.name}</a></span>)}</dd></div>
+        <div><dt>More projects</dt><dd>{MORE.map((p, i) => <span key={p.href}>{i > 0 && ', '}<a href={p.live} target="_blank" rel="noreferrer">{p.name}</a></span>)}</dd></div>
         <div><dt>Write to me</dt><dd><a href={GMAIL} target="_blank" rel="noreferrer">karanamsaisharan@gmail.com</a><br /><a href={GH + 'Sharankaranam'}>GitHub</a>, <a href="https://www.linkedin.com/in/sharankaranam">LinkedIn</a></dd></div>
       </dl>
       <p className="s-more"><a className="btn" href="#full">See the full version</a><button className="btn" onClick={() => print()}>Save as PDF</button></p>

@@ -43,10 +43,10 @@ export const PROJECTS: P[] = [
   },
 ]
 
-/** Smaller projects: a name, what it does, the code and, if there is one, the running app. */
-export const MORE: { name: string; line: string; href: string; live?: string }[] = [
+/** Smaller projects: a name, what it does, the code and a demo. */
+export const MORE: { name: string; line: string; href: string; live: string }[] = [
   { name: 'Churn in words', line: 'Scores how likely a phone customer is to leave, and says why in plain sentences. Python, Streamlit.', href: GH + 'Sharankaranam/SSC_S2026_8', live: 'https://sscs20268.streamlit.app/' },
-  { name: 'Swiss stopover finder', line: 'Ranks restaurants, hotels and restrooms in Bern by how tired, hungry or short of money you are. JavaScript.', href: GH + 'Sharankaranam/FSS-II-S2026' },
-  { name: 'Traffic counter', line: 'Counts the vehicles that cross a line in a video. Python, YOLOv8.', href: GH + 'Sharankaranam/Traffic-Analysis-Using-YOLOV8' },
-  { name: 'Hand sign reader', line: 'Reads letters and numbers signed in front of a webcam. Python, TensorFlow.', href: GH + 'Sharankaranam/Hand_gesture_recognitoin' },
+  { name: 'Swiss stopover finder', line: 'Ranks restaurants, hotels and restrooms in Bern by how tired, hungry or short of money you are. JavaScript.', href: GH + 'Sharankaranam/FSS-II-S2026', live: 'https://sharankaranam.github.io/FSS-II-S2026/' },
+  { name: 'Traffic counter', line: 'Counts the vehicles that cross a line in a video. Python, YOLOv8.', href: GH + 'Sharankaranam/Traffic-Analysis-Using-YOLOV8', live: 'https://sharankaranam.github.io/Traffic-Analysis-Using-YOLOV8/' },
+  { name: 'Hand sign reader', line: 'Reads letters and numbers signed in front of a webcam. Python, TensorFlow.', href: GH + 'Sharankaranam/Hand_gesture_recognitoin', live: 'https://sharankaranam.github.io/Hand_gesture_recognitoin/' },
 ]
